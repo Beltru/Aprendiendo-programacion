@@ -2,11 +2,11 @@ export function estaEnRango(numero, cantidad) {
   return numero >= 1 && numero <= cantidad && Number.isInteger(numero);
 }
 
-export function agregarTarea(tareas, texto, fecha) {
+export function agregarTarea(tareas, texto, fecha, prioridad) {
   if (texto === "" || texto === undefined) {
     return "No se puede agregar una tarea vacía";
   } else {
-    tareas.push({ texto: texto, hecha: false, fecha: fecha });
+    tareas.push({ texto: texto, hecha: false, fecha: fecha, prioridad: prioridad });
     return "Se agrego una nueva tarea";
   }
 }
@@ -65,4 +65,35 @@ export function listarPendientes(tareas) {
     }
   });
   return listaPendientes.join("\n");
+}
+
+export function ordenarPorFecha(tareas)  {
+tareas.sort((a, b) => {
+  const fechaA = a.fecha || ""
+  const fechaB = b.fecha || ""
+  return fechaA.localeCompare(fechaB)
+})}
+
+export function listarVencidas(tareas, hoy) {
+  const listaVencidas = [];
+  tareas.forEach((t, i) => {
+    if (t.hecha === false && t.fecha !== undefined && t.fecha < hoy) {
+      listaVencidas.push(
+        ` ${i + 1}. ${t.texto} (${t.fecha === undefined ? "Sin fecha" : t.fecha}) ${t.hecha ? "[✓]" : "[ ]"}`,
+      );
+    }
+  });
+  return listaVencidas.join("\n");
+}
+
+export function listarPorPrioridad(tareas, prioridad) {
+  const listaPrioridad = [];
+  tareas.forEach((t, i) => {
+    if (t.hecha === false &&  t.prioridad === prioridad) {
+      listaPrioridad.push(
+        ` ${i + 1}. ${t.texto} (${t.fecha === undefined ? "Sin fecha" : t.fecha}) ${t.hecha ? "[✓]" : "[ ]"}`,
+      );
+    }
+  });
+  return listaPrioridad.join("\n");
 }

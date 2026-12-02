@@ -6,6 +6,9 @@ import {
   editarTarea,
   filtrarNoHecha,
   listarPendientes,
+  ordenarPorFecha,
+  listarVencidas,
+  listarPorPrioridad
 } from "./logica.js";
 import { guardar, cargarTareas } from "./almacenamiento.js";
 
@@ -15,16 +18,19 @@ const eliminar = "eliminar";
 const completar = "completar";
 const editar = "editar";
 const pendientes = "pendientes";
+const ordenar = "ordenar";
+const vencidas = "vencidas";
+const prioridad = "prioridad";
 const n = Number(process.argv[3]);
 
 const archivoTareas = "Asistente/tareas.json";
 
 const tareas = cargarTareas(archivoTareas);
 
-const comandos = [agregar, listar, eliminar, completar, editar, pendientes];
+const comandos = [agregar, listar, eliminar, completar, editar, pendientes, ordenar, vencidas, prioridad];
 
 if (process.argv[2] === agregar) {
-  const mensaje = agregarTarea(tareas, process.argv[3], process.argv[4]);
+  const mensaje = agregarTarea(tareas, process.argv[3], process.argv[4], process.argv[5]);
   guardar(tareas, archivoTareas);
 
   console.log(mensaje);
@@ -46,6 +52,19 @@ if (process.argv[2] === agregar) {
 
 } else if (process.argv[2] === pendientes) {
   console.log(listarPendientes(tareas));
+
+} else if (process.argv[2] === ordenar) {
+  ordenarPorFecha(tareas);
+  guardar(tareas, archivoTareas);
+  console.log(listarTareas(tareas));
+
+} else if (process.argv[2] === vencidas) {
+  const hoy = new Date().toLocaleDateString("sv-SE")
+  console.log(listarVencidas(tareas, hoy));
+
+} else if (process.argv[2] === prioridad) {
+  const mensaje = listarPorPrioridad(tareas, process.argv[3]);
+  console.log(mensaje);
 
 } else {
   console.log(

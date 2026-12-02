@@ -1,8 +1,46 @@
-# Revisión — Clase 9 (parcial)
+# Revisión — Clase 9 (cerrada)
 
-**Fechas:** 2026-11-24 y 2026-11-26 (sesiones 16 y 17)
-**Estado:** 9.A a 9.D cerrados. 19 tests en verde.
-Faltan 9.E (ordenar), 9.F (vencidas), 9.G (prioridad, solo) y las preguntas de cierre.
+**Fechas:** 2026-11-24, 2026-11-26 y 2026-12-01 (sesiones 16, 17 y 18)
+**Estado:** **cerrada.** 9.A a 9.G y las cuatro preguntas. **23 tests en verde.**
+
+## Sesión 18: parámetros, 9.E, 9.F, 9.G y cierre
+
+**Ejercicio de parámetros** (`practica/parametros.js`). Primero escribió
+`const nombre = ana` **adentro** de `saludar(nombre)` → `Identifier 'nombre' has already
+been declared`. Ese error mostró la confusión de fondo: creía que el valor del parámetro
+se pone adentro de la función. Con la tabla "adentro se usa / afuera está el valor / al
+llamar entra" lo armó. Afuera usó `nombre` de nuevo (¿creía que tenían que coincidir?) y
+al cambiarlo a `persona` vio que anda igual. Lo explicó bien: *"le paso un parámetro y la
+función lo pone al lado del hola"*. Repreguntar en una o dos sesiones.
+
+**9.E (ordenar).** Copió la forma genérica literal (`lista.sort((a, b) => numero)`).
+**Reclamó, con razón:** "explicame paso por paso, no me tires enunciados y esperes que
+de la nada escriba código". A partir de ahí, instrucciones numeradas de a un cambio, y
+salió. Usó `a.fecha || ""` en vez del ternario (dijo que `||` era "or"; se le explicó el
+valor por defecto). Test con `lista[0..2].texto` (le costó entender por qué tres
+posiciones). Olvidó el `guardar` y no corrió el comando hasta que se le pidió dos veces.
+
+**9.F (vencidas).** Copió `listarPendientes`, condición con tres partes y `&&`, salió a la
+primera. El test falló por un typo en la fecha (`"20265-11-20"`): buen ejemplo de fecha
+mal escrita que falla callada. Se confundió con el diff letra por letra de Node; se le
+indicó copiar la línea `actual:`. Olvidó crear `hoy` en la cáscara. Contestó bien por qué
+el test usa un `hoy` inventado y decidió que lo que vence hoy no está vencido ("todavía se
+puede hacer").
+
+**9.G (prioridad, "solo").** El plan en palabras lo dio bien (alta/media/baja, posición
+5, función tipo `listarPendientes` con la prioridad como parámetro, las viejas se dejan).
+Eligió la opción A (prioridad solo con fecha). Igual necesitó los pasos numerados para
+escribirlo: **no lo hizo solo**, pero sí lo diseñó solo. Olvidó el `push` del dato, la
+rama del comando (la ayuda lo delató) y usó `"Alta"` con mayúscula en el test.
+
+**Preguntas de cierre**
+
+1. *JSON y `Date`:* "vuelve texto"; del motivo recordaba solo la zona horaria.
+2. *`filter` vs `map`:* contestó por el resultado, no por lo que devuelve la función de
+   adentro. Se le dio la tabla.
+3. *Números en `pendientes`:* "no tenían el mismo orden". Impreciso; se le marcó la
+   consecuencia (completar otra tarea sin aviso).
+4. *`hoy` por parámetro:* bien.
 
 ## Lo que entregó
 

@@ -346,3 +346,26 @@ que algo lo sabe porque "ya lo vio".
 - ¿Por qué `pendientes` no puede numerar 1, 2, 3?
 - ¿Qué devuelve `filtrarNoHecha` y qué devuelve `listarPendientes`? ¿Qué cuenta el `.length` de cada uno?
 - En el test de editar, ¿por qué `nuevoTexto` daba `ReferenceError`?
+
+## Clase 9 — cierre (sesión 18)
+
+| Concepto | Estado | Visto en |
+|---|---|---|
+| Parámetro: hueco que se llena al llamar, desde afuera | flojo → **mejor** (lo explicó bien tras el ejercicio) | Clase 9 (practica/parametros.js) |
+| `sort((a, b) => ...)` con `localeCompare` | flojo (con pasos) | Clase 9 (9.E) |
+| `sort` cambia la lista original → hay que guardar | flojo (olvidó el `guardar`) | Clase 9 (9.E) |
+| `\|\|` como valor por defecto (`x \|\| ""`) | flojo (lo usó, creía que solo era "or") | Clase 9 (9.E) |
+| Varias condiciones con `&&` | **firme** (vencidas a la primera) | Clase 9 (9.F) |
+| Pasar `hoy` por parámetro para que el test no dependa del día | **firme** | Clase 9 (9.F, preg. 4) |
+| Una fecha mal escrita falla callada | flojo (le pasó con `20265`) | Clase 9 (9.F) |
+| Copiar `actual:` del error (no el diff letra por letra) | flojo | Clase 9 (9.F) |
+| Comparaciones de texto exactas (`"Alta"` ≠ `"alta"`) | flojo | Clase 9 (9.G) |
+| Diseñar un dato nuevo siguiendo el molde de otro | **firme** (plan del 9.G) | Clase 9 (9.G) |
+| `filter`: la función devuelve true/false; `map`: el valor nuevo | flojo (contestó por el resultado) | Clase 9 (preg. 2) |
+
+## Más preguntas para repreguntar
+
+- Si `saludar(nombre)` se llama con `saludar(persona)`, ¿qué vale `nombre` adentro?
+- ¿Por qué `ordenar` necesita `guardar` y `pendientes` no?
+- ¿Qué devuelve `x || ""` si `x` es `undefined`? ¿Y si es `"hola"`?
+- ¿Qué devuelve la función que le pasás a `filter`? ¿Y la de `map`?

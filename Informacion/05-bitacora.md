@@ -3,6 +3,44 @@
 Orden cronológico. La entrada más nueva va **arriba**.
 
 ---
+## 2026-12-01 — Sesión 18: Clase 9 cerrada
+
+**Qué pasó**
+
+Ejercicio de parámetros (por fin salió, con un error que mostró la confusión de fondo) y
+después 9.E (`ordenar`), 9.F (`vencidas`), 9.G (`prioridad`) y las preguntas de cierre.
+**Clase 9 cerrada, 23 tests en verde.** Comandos: agregar (con fecha y prioridad),
+listar, eliminar, completar, editar, pendientes, ordenar, vencidas, prioridad. Detalle en
+`Clases/09-fechas/REVISION.md`.
+
+**Lo más importante de la sesión: un reclamo de él sobre el método.**
+
+> "Explicame que cambiar, vos me tenés que explicar las cosas paso por paso, no me tires
+> más enunciados y esperes que de la nada escriba código."
+
+Tiene razón: los "hacé X con Y" o "copiá el ejemplo de la Referencia" lo dejaban frente a
+la hoja en blanco. Desde ahí se pasó a **instrucciones numeradas, una acción concreta por
+número** ("Cambio 1: borrá `lista` y escribí `tareas`"; "Paso 4: adentro, antes del
+console.log, un renglón que..."), con tablas para armar expresiones por partes. Así
+salieron 9.E, 9.F y 9.G sin trabas grandes. **Es el formato a seguir.**
+
+**Lo que hay que mirar**
+
+- "Listo" sin correr: siguió pasando (ordenar, agregar con prioridad). Verificar siempre.
+- Olvidos de piezas en la cáscara: `guardar`, `hoy`, la rama entera de `prioridad`.
+- El 9.G era "solo" y no lo hizo solo: diseñó bien el plan, pero necesitó los pasos para
+  escribirlo. Generar desde cero sigue siendo lo más atrofiado (es el diagnóstico de
+  `02-objetivo-y-metodo.md`).
+- En las preguntas de cierre contesta lo general pero no lo preciso (filter vs map,
+  números de pendientes).
+
+**Lo que salió bien**
+
+Parámetros por fin explicados con sus palabras. Plan del 9.G correcto. Decisiones de
+diseño con motivo (sin fecha al principio, vence hoy no está vencida, prioridad solo con
+fecha). La condición de tres partes de `vencidas` a la primera.
+
+---
 ## 2026-11-26 — Sesión 17: Clase 9, cierre del 9.B, 9.C y 9.D
 
 **Qué pasó**

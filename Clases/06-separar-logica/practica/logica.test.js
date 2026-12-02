@@ -1,6 +1,6 @@
 import test from "node:test"
 import assert from "node:assert/strict"
-import { agregarTarea, listarTareas, eliminarTarea, completarTarea, editarTarea, filtrarNoHecha, listarPendientes } from "../../../Asistente/logica.js"
+import { agregarTarea, listarTareas, eliminarTarea, completarTarea, editarTarea, filtrarNoHecha, listarPendientes , ordenarPorFecha, listarVencidas, listarPorPrioridad } from "../../../Asistente/logica.js"
 
 test ("agregarTarea suma una tarea a la lista", () => {
     const lista = []
@@ -107,4 +107,38 @@ test ("Si dice editar cambia el texto", () => {
         const mensaje = completarTarea (lista, 1)
         const pendientes = listarPendientes (lista)
         assert.equal(pendientes, " 2. Tarea 2 (Sin fecha) [ ]")
+    })
+
+    test ("ordenarPorFecha poner primero los sin fecha", () => {
+        const lista = []
+        const tarea1 = agregarTarea (lista, "Lejana", "2026-12-10")
+        const tarea2 = agregarTarea (lista, "Sin fecha")
+        const mensaje = agregarTarea (lista, "Cercana", "2026-12-01")
+        ordenarPorFecha(lista)
+
+        assert.equal(lista[0].texto, "Sin fecha")
+        assert.equal(lista[1].texto, "Cercana")
+        assert.equal(lista[2].texto, "Lejana")
+    })
+
+  test ("Listar vencidas solo muestra las tareas vencidas", () => {
+        const lista = []
+        const tarea1 = agregarTarea (lista, "Vencida", "2026-11-20")
+        const tarea2 = agregarTarea (lista, "Futura", "2026-12-20")
+        const pendientes = listarVencidas (lista, "2026-12-01")
+        assert.equal(pendientes, " 1. Vencida (2026-11-20) [ ]")
+    })
+
+    test ("agregarTarea guarda la prioridad", () => {
+    const lista = []
+    agregarTarea (lista, "Tarea 1", "2026-12-01", "alta")
+    assert.equal(lista[0].prioridad, "alta")
+})
+
+test ("Listar prioridad muestra las tareas por prioridad", () => {
+        const lista = []
+        const tarea1 = agregarTarea (lista, "Urgente", "2026-12-05", "alta")
+        const tarea2 = agregarTarea (lista, "Tranquila", "2026-12-05", "baja")
+        const pendientes = listarPorPrioridad (lista, "alta")
+        assert.equal(pendientes, " 1. Urgente (2026-12-05) [ ]")
     })
