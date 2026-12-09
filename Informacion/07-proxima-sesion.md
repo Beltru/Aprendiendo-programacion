@@ -2,97 +2,77 @@
 
 > Se reescribe entero al final de cada sesión. Es la foto de dónde estamos.
 
-**Última actualización:** 2026-12-01 (sesión 18)
+**Última actualización:** 2026-12-09 (sesión 19)
 
 ## Dónde estamos
 
-**Clases 1 a 9 cerradas.** El asistente de terminal tiene:
+**Clases 1 a 10 cerradas.** El asistente de terminal:
 
-    agregar "texto" [AAAA-MM-DD] [alta|media|baja]   (prioridad solo si hay fecha)
+    agregar "texto" [AAAA-MM-DD] [alta|media|baja]
     listar, eliminar N, completar N, editar N "texto"
-    pendientes           ← listarPendientes: números de siempre
-    ordenar              ← sort por fecha, sin fecha primero, y guarda
-    vencidas             ← listarVencidas(tareas, hoy): no hechas con fecha < hoy
-    prioridad alta       ← listarPorPrioridad(tareas, prioridad)
+    pendientes, ordenar, vencidas, prioridad alta
 
-**23 tests en verde.** Todos los comandos aparecen solos en la ayuda (lista `comandos`).
+`logica.js` arranca con `renglon(t, i)`, el **único** lugar donde se arma el renglón de
+una tarea (muestra fecha o "Sin fecha", [✓]/[ ], y " Prioridad: x" si tiene). Las cuatro
+funciones de listar la llaman. **23 tests en verde.**
 
 ## Cómo arrancar la próxima sesión
 
-**Elegir con él la Clase 10.** Opciones:
+**Elegir con él la Clase 11.** Quedan:
 
-1. **Llevar todo a la web** (clase corta): la página no tiene fechas, editar, filtros ni
-   prioridad. La lógica ya está hecha y testeada; es solo cáscara. Consolida y es su
-   terreno (Tailwind). Buen descanso después de una clase larga.
-2. **Que corra solo** (etapa 10, proactivo): avisos de vencidas sin abrir el asistente.
-   Ahora sí tiene sentido: hay fechas y `listarVencidas`. Trae tareas programadas y la
-   pregunta del servidor.
-3. **Limpieza 2** (corta): `filtrarNoHecha` sin uso, la ayuda que no menciona `editar`,
-   nombres pisados (`pendientes` adentro de la rama de prioridad), `tareas.json` con
-   repetidas, los tres `listar...` que repiten el mismo template del renglón (¡fuente
-   única!: una función `renglon(t, i)` las limpiaría).
+1. **Todo a la web** (corta): la página no tiene nada de las Clases 9 y 10. Puede usar
+   `renglon` directo en `web.js` (¡y ver que la fuente única también sirve entre
+   cáscaras!).
+2. **Que te avise sin abrirlo** (etapa 10, proactivo). La vez pasada lo entendió mal
+   ("solo las vencidas"): explicárselo con el ejemplo "prendés la compu y te aparece
+   una notificación con lo que vence".
 
-Sugerencia: la 3 es muy buena para él (detectar duplicación por sí mismo), pero
-preguntarle. **Antes de los pasos, el `EXPLICACION.md`.**
+**Antes del primer paso de cualquier clase:** decirle en el chat **para qué** sirve, con
+un antes/después concreto, y **que lo repita con sus palabras**. (Sesión 19: hizo toda
+la clase sin entender el para qué.)
 
-## EL FORMATO QUE PIDIÓ (sesión 18) — aplicar siempre
+## EL FORMATO QUE PIDIÓ (sesión 18) — sigue vigente y funciona
 
-> "Explicame paso por paso, no me tires enunciados y esperes que de la nada escriba
-> código."
+- Pasos numerados, una acción concreta por número.
+- Tabla de partes para expresiones nuevas.
+- Señalar qué copiar. **Con `Ctrl + F` y el texto a buscar, no con números de línea**
+  si el archivo está cambiando (en la 19 se corrieron y copió la línea equivocada).
+- La regla dura no cambia: no se escribe la solución.
 
-- **Pasos numerados, una acción concreta por número**: "1. Sumá X al import. 2. Copiá la
-  rama de Y. 3. Cambiá Z por W."
-- Para expresiones nuevas, **tabla de partes**: "parte 1 la fecha de `a`, parte 2
-  `.localeCompare(`, parte 3 la fecha de `b`".
-- Señalar el archivo y la línea exacta de lo que tiene que copiar.
-- El **enunciado** sigue existiendo como mapa, pero en la sesión se le dan los pasos.
-- La regla dura no cambia: no se le escribe la solución. Pero "la palabra exacta" (por
-  ejemplo, "borrá `lista` y escribí `tareas`") está bien cuando ya falló o cuando la
-  pieza es trivial.
+## Cómo enseñarle — calibrado en sesiones 2 a 19
 
-## Cómo enseñarle — calibrado en sesiones 2 a 18
-
-1. El mapa antes de los pasos, y **pasos numerados** (ver arriba).
-2. Mostrarle la consecuencia corriendo el código, no argumentar.
-3. Tablas comparativas.
-4. Señalarle que algo ya lo escribió él, con archivo y línea.
-5. Copiar y después cambiar (su molde: "copiá `listarPendientes` y cambiá el `if`").
+1. **El para qué en el chat, concreto y repetido por él**, antes de los pasos.
+2. Pasos numerados (arriba).
+3. Mostrarle la consecuencia corriendo el código.
+4. Tablas comparativas, sobre todo antes/después con **su propio** código.
+5. Copiar y después cambiar.
 6. Un cambio por mensaje cuando se satura.
-7. Analogías de la vida real para el diseño (la lista del colegio, el formulario con
-   casilleros para los parámetros).
-8. Cuando no entiende qué contiene algo, que lo imprima.
-9. Preguntarle qué hace cualquier sintaxis que no se le enseñó (`||`). Dice la verdad.
-10. En cada test: "si rompo la función, ¿este test se pone en rojo?"
-11. `Shift + Alt + F` después de cerrar bloques.
-12. **Verificar siempre corriendo, y pedirle la salida pegada.** Sigue diciendo "listo"
-    sin correr.
-13. No encadenar más de dos preguntas sobre lo mismo.
-14. Preguntas concretas, con un caso de su código.
-15. No imponerle predicciones.
-16. Si empieza a adivinar, frenar y achicar.
-17. Para leer errores de assert: que copie la línea `actual:`, no el diff letra por letra.
-18. No ofrecerle cortar la sesión (él avisa). Frustración: nombrarla, no consolarla.
+7. Analogías (lista del colegio, formulario con casilleros).
+8. Preguntarle qué hace la sintaxis que no se le enseñó.
+9. En cada test: "si rompo la función, ¿se pone en rojo?"
+10. `Shift + Alt + F` y **`Ctrl + S`** (en la 19 olvidó guardar).
+11. **Verificar siempre corriendo, y pedirle la salida pegada.**
+12. No encadenar más de dos preguntas sobre lo mismo; preguntas concretas.
+13. No imponerle predicciones.
+14. Si empieza a adivinar, frenar y achicar.
+15. Errores de assert: que copie la línea `actual:`.
+16. No ofrecerle cortar la sesión. Frustración: nombrarla, no consolarla.
 
 ## Para repreguntar sin aviso
 
-- **Parámetros** (salió en la 18; confirmar que quedó).
+- ¿Dónde cambiás `[✓]` por `[HECHA]`? (No supo en el cierre.)
+- ¿Para qué sirvió `renglon`? (Que lo diga sin ayuda.)
 - `filter` vs `map`: qué devuelve la función de adentro.
-- Por qué `ordenar` guarda y `pendientes` no.
-- `x || ""`.
-- Función nueva → import. `length` de texto vs lista. Métodos con objeto adelante.
+- ¿Por qué `ordenar` guarda y `pendientes` no?
+- `x || ""`. Espacios al concatenar con `+`.
 
 ## Detalles abiertos
 
-- `filtrarNoHecha` sin uso en la terminal.
-- La ayuda dice "Para completar o eliminar..." y `editar` también lleva número.
-- En la rama de `prioridad`, la constante se llama `pendientes` (pisa el nombre del
-  comando). Se le sugirió renombrarla.
-- El template del renglón está copiado en `listarTareas`, `listarPendientes`,
-  `listarVencidas` y `listarPorPrioridad`: candidato a fuente única.
-- `t.prioridad !== undefined` de más en `listarPorPrioridad`.
-- `listar` no muestra la prioridad.
+- `filtrarNoHecha` se queda a propósito (decisión suya), sin uso en la terminal.
 - Test `"Fechas"` con nombre poco descriptivo. `tareas.json` con repetidas.
-- `web.js` y `asistente.js` sin tests. La web sin nada de la Clase 9.
+- En la rama de `prioridad` de `asistente.js`, la constante interna se llama
+  `pendientes` (pisa el nombre del comando).
+- `web.js` y `asistente.js` sin tests. La web sin nada de las Clases 9 y 10.
 - La web y la terminal guardan en lugares distintos (servidor, clase futura).
 
 ## Recordatorio

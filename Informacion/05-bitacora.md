@@ -3,6 +3,33 @@
 Orden cronológico. La entrada más nueva va **arriba**.
 
 ---
+## 2026-12-09 — Sesión 19: Clase 10 (limpieza 2) cerrada en una sesión
+
+**Qué pasó**
+
+Malinterpretó la opción "que corra solo" como "solo las vencidas"; se le aclaró. Eligió la
+limpieza. El template del renglón, copiado en cuatro funciones, pasó a `renglon(t, i)`.
+Con eso, mostrar la prioridad fue **un cambio** que apareció en todos los comandos.
+Detalle en `Clases/10-limpieza-2/REVISION.md`. 23 tests en verde.
+
+**Lo más importante**
+
+Al final: *"Honestamente no entendí por qué hicimos este ejercicio."* Hizo toda la clase
+sin el para qué. Con una tabla antes/después usando su propio cambio de la prioridad lo
+entendió y lo dijo bien: *"en vez de agregar en cada función todo el renglón, solo lo
+cambio en la función renglon"*. **El para qué tiene que ir en el chat, concreto, y él lo
+tiene que repetir antes del primer paso.** No alcanza con la `EXPLICACION.md`.
+
+**Lo que funcionó**
+
+El formato de pasos numerados (pedido en la 18) sigue andando bien: la clase salió sin
+trabas grandes. Parámetros: contestó bien la repregunta.
+
+**Error de Claude:** le di un número de línea que se había corrido al insertar código
+arriba, y copió la línea equivocada. Dar el texto a buscar con `Ctrl + F`, no números,
+cuando el archivo está cambiando.
+
+---
 ## 2026-12-01 — Sesión 18: Clase 9 cerrada
 
 **Qué pasó**

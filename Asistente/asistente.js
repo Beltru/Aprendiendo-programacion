@@ -4,7 +4,6 @@ import {
   eliminarTarea,
   listarTareas,
   editarTarea,
-  filtrarNoHecha,
   listarPendientes,
   ordenarPorFecha,
   listarVencidas,
@@ -73,6 +72,8 @@ if (process.argv[2] === agregar) {
       completar +
       " o " +
       eliminar +
+      " o " + 
+      editar +
       " una tarea, debe ingresar el número de la tarea como tercer argumento",
   );
 }

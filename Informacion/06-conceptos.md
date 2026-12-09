@@ -369,3 +369,19 @@ que algo lo sabe porque "ya lo vio".
 - ¿Por qué `ordenar` necesita `guardar` y `pendientes` no?
 - ¿Qué devuelve `x || ""` si `x` es `undefined`? ¿Y si es `"hola"`?
 - ¿Qué devuelve la función que le pasás a `filter`? ¿Y la de `map`?
+
+## Clase 10 — limpieza 2 (sesión 19)
+
+| Concepto | Estado | Visto en |
+|---|---|---|
+| Código repetido → una función que se llama desde todos lados | **firme** (lo explicó con sus palabras, después de la tabla) | Clase 10 |
+| Los tests cuidan un refactor de la lógica (contraste con la cáscara) | **firme** | Clase 10 (preg. 2) |
+| Parámetro: vale lo que le pases | **firme** (repregunta bien) | Clases 4, 9, 10 |
+| Template con `${}` para armar un texto en una variable | **firme** (`textoPrioridad`, solo) | Clase 10 (10.C) |
+| Espacios al concatenar con `+` | flojo (**reincidente**) | Clases 8 y 10 |
+| Guardar el archivo antes de probar | flojo | Clase 10 |
+
+## Más preguntas para repreguntar
+
+- Si querés cambiar `[✓]` por `[HECHA]`, ¿dónde lo cambiás? (No supo; respuesta: en `renglon`, una línea.)
+- ¿Para qué sirvió juntar el renglón en una función? (Que lo diga sin tabla.)

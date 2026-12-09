@@ -140,5 +140,5 @@ test ("Listar prioridad muestra las tareas por prioridad", () => {
         const tarea1 = agregarTarea (lista, "Urgente", "2026-12-05", "alta")
         const tarea2 = agregarTarea (lista, "Tranquila", "2026-12-05", "baja")
         const pendientes = listarPorPrioridad (lista, "alta")
-        assert.equal(pendientes, " 1. Urgente (2026-12-05) [ ]")
+        assert.equal(pendientes, " 1. Urgente (2026-12-05) [ ] Prioridad: alta")
     })
