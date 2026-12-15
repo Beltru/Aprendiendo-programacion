@@ -2,78 +2,89 @@
 
 > Se reescribe entero al final de cada sesión. Es la foto de dónde estamos.
 
-**Última actualización:** 2026-12-09 (sesión 19)
+**Última actualización:** 2026-12-14 (sesión 20)
 
 ## Dónde estamos
 
-**Clases 1 a 10 cerradas.** El asistente de terminal:
+**Clases 1 a 11 cerradas.** El asistente tiene **tres cáscaras sobre una sola lógica**:
 
-    agregar "texto" [AAAA-MM-DD] [alta|media|baja]
-    listar, eliminar N, completar N, editar N "texto"
-    pendientes, ordenar, vencidas, prioridad alta
+    Asistente/
+      logica.js         ← renglon, agregar/completar/eliminar/editar, listar, pendientes,
+                          ordenar, vencidas, prioridad, armarAviso. Todo testeado.
+      almacenamiento.js ← guardar / cargarTareas (Node).
+      asistente.js      ← terminal: 9 comandos.
+      aviso.js          ← NUEVO: arma el aviso y lo muestra con `msg` (execSync).
+      index.html, web.js← la página (todavía sin nada de las Clases 9 a 11).
 
-`logica.js` arranca con `renglon(t, i)`, el **único** lugar donde se arma el renglón de
-una tarea (muestra fecha o "Sin fecha", [✓]/[ ], y " Prioridad: x" si tiene). Las cuatro
-funciones de listar la llaman. **23 tests en verde.**
+**25 tests en verde.**
+
+**Tarea programada de Windows `AvisoAsistente`:** todos los días 09:00, hace
+`cd /d C:\dev\Aprendiendo-programacion && node Asistente\aviso.js`. Para sacarla:
+`schtasks /delete /tn "AvisoAsistente" /f`. Si se mueve el repo, hay que recrearla.
 
 ## Cómo arrancar la próxima sesión
 
-**Elegir con él la Clase 11.** Quedan:
+1. Preguntarle **si le apareció el aviso** a las 9 los días que prendió la compu, y si le
+   sirvió o le molestó (decidió que la ventana aparezca aunque no haya nada).
+2. Repreguntar el motivo de `hoy` por parámetro (no lo retuvo).
+3. **Elegir la Clase 12.** Opciones:
+   - **Todo a la web** (la página está muy atrás: sin fechas, editar, filtros, prioridad).
+     Usar `renglon` en `web.js`.
+   - **Que la terminal y la web compartan las tareas** (hoy guardan en lugares
+     distintos): trae un servidor local chico (`node:http`), `fetch`. Es el puente hacia
+     "avisar con la compu apagada".
+   - **Leer el disco y los repos** (etapa 9): que el asistente liste sus repos y su estado
+     con `git` vía `execSync`, que ya conoce.
 
-1. **Todo a la web** (corta): la página no tiene nada de las Clases 9 y 10. Puede usar
-   `renglon` directo en `web.js` (¡y ver que la fuente única también sirve entre
-   cáscaras!).
-2. **Que te avise sin abrirlo** (etapa 10, proactivo). La vez pasada lo entendió mal
-   ("solo las vencidas"): explicárselo con el ejemplo "prendés la compu y te aparece
-   una notificación con lo que vence".
+**Antes del primer paso:** el para qué en el chat, con antes/después, y que él lo
+repita. Funcionó en la 20.
 
-**Antes del primer paso de cualquier clase:** decirle en el chat **para qué** sirve, con
-un antes/después concreto, y **que lo repita con sus palabras**. (Sesión 19: hizo toda
-la clase sin entender el para qué.)
-
-## EL FORMATO QUE PIDIÓ (sesión 18) — sigue vigente y funciona
+## EL FORMATO QUE PIDIÓ (sesión 18) — vigente
 
 - Pasos numerados, una acción concreta por número.
 - Tabla de partes para expresiones nuevas.
-- Señalar qué copiar. **Con `Ctrl + F` y el texto a buscar, no con números de línea**
-  si el archivo está cambiando (en la 19 se corrieron y copió la línea equivocada).
-- La regla dura no cambia: no se escribe la solución.
+- Decirle **qué copiar y de dónde** (archivo + número de línea, o el texto para buscar con
+  `Ctrl + F` si el archivo está cambiando).
+- **El comando exacto a correr** en cada paso (en la 20 preguntó "¿qué tengo que
+  correr?").
+- No se le escribe la solución.
 
-## Cómo enseñarle — calibrado en sesiones 2 a 19
+## Cómo enseñarle — calibrado en sesiones 2 a 20
 
-1. **El para qué en el chat, concreto y repetido por él**, antes de los pasos.
+1. El para qué en el chat, concreto, repetido por él, antes de los pasos.
 2. Pasos numerados (arriba).
-3. Mostrarle la consecuencia corriendo el código.
-4. Tablas comparativas, sobre todo antes/después con **su propio** código.
+3. Mostrarle la consecuencia corriendo el código (tabla de 4 tareas de prueba en 11.A).
+4. Tablas comparativas, antes/después con su propio código.
 5. Copiar y después cambiar.
-6. Un cambio por mensaje cuando se satura.
-7. Analogías (lista del colegio, formulario con casilleros).
-8. Preguntarle qué hace la sintaxis que no se le enseñó.
-9. En cada test: "si rompo la función, ¿se pone en rojo?"
-10. `Shift + Alt + F` y **`Ctrl + S`** (en la 19 olvidó guardar).
-11. **Verificar siempre corriendo, y pedirle la salida pegada.**
-12. No encadenar más de dos preguntas sobre lo mismo; preguntas concretas.
-13. No imponerle predicciones.
-14. Si empieza a adivinar, frenar y achicar.
-15. Errores de assert: que copie la línea `actual:`.
-16. No ofrecerle cortar la sesión. Frustración: nombrarla, no consolarla.
+6. **Cuando hay que reorganizar una función, darle el esqueleto completo renglón por
+   renglón con `???`** (en la 20 pisó código al editar sin el esqueleto).
+7. Un cambio por mensaje cuando se satura.
+8. Analogías (lista del colegio, formulario, "execSync es el puente").
+9. Preguntarle qué hace la sintaxis que no se le enseñó.
+10. En cada test: "si rompo la función, ¿se pone en rojo?"
+11. `Shift + Alt + F` y `Ctrl + S`.
+12. Verificar siempre corriendo; pedirle la salida pegada.
+13. No encadenar más de dos preguntas; preguntas concretas con su código.
+14. No imponerle predicciones.
+15. Si empieza a adivinar, frenar y achicar.
+16. Errores de assert: copiar la línea `actual:`.
+17. No ofrecerle cortar la sesión. Frustración: nombrarla, no consolarla.
 
 ## Para repreguntar sin aviso
 
-- ¿Dónde cambiás `[✓]` por `[HECHA]`? (No supo en el cierre.)
-- ¿Para qué sirvió `renglon`? (Que lo diga sin ayuda.)
-- `filter` vs `map`: qué devuelve la función de adentro.
-- ¿Por qué `ordenar` guarda y `pendientes` no?
-- `x || ""`. Espacios al concatenar con `+`.
+- **`hoy` por parámetro → testabilidad** (fallado en la 20).
+- `execSync`: qué es y por qué `msg * aviso` suelto no es JS.
+- ¿Dónde cambiás `[✓]` por `[HECHA]`? (en `renglon`).
+- `filter` vs `map`. `x || ""`. Espacios al concatenar con `+`.
 
 ## Detalles abiertos
 
-- `filtrarNoHecha` se queda a propósito (decisión suya), sin uso en la terminal.
+- `armarAviso` dice "1 tareas" (plural fijo). Y "Tienes" (tuteo) — detalle de estilo.
+- En la rama de `prioridad` de `asistente.js`, la constante interna se llama `pendientes`.
+- `filtrarNoHecha` se queda a propósito (decisión suya).
 - Test `"Fechas"` con nombre poco descriptivo. `tareas.json` con repetidas.
-- En la rama de `prioridad` de `asistente.js`, la constante interna se llama
-  `pendientes` (pisa el nombre del comando).
-- `web.js` y `asistente.js` sin tests. La web sin nada de las Clases 9 y 10.
-- La web y la terminal guardan en lugares distintos (servidor, clase futura).
+- `web.js`, `asistente.js` y `aviso.js` sin tests.
+- La web y la terminal guardan en lugares distintos.
 
 ## Recordatorio
 

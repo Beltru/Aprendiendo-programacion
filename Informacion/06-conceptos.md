@@ -385,3 +385,22 @@ que algo lo sabe porque "ya lo vio".
 
 - Si querés cambiar `[✓]` por `[HECHA]`, ¿dónde lo cambiás? (No supo; respuesta: en `renglon`, una línea.)
 - ¿Para qué sirvió juntar el renglón en una función? (Que lo diga sin tabla.)
+
+## Clase 11 — aviso programado (sesión 20)
+
+| Concepto | Estado | Visto en |
+|---|---|---|
+| Proceso vivo vs tarea programada (recursos) | **firme** | Clase 11 (preg. 1) |
+| `filter(...).length` para contar | flojo (copió media condición) | Clase 11 (11.A) |
+| Una cáscara más sobre la misma lógica (`aviso.js`) | flojo | Clase 11 (11.B) |
+| `execSync`: el comando de terminal va adentro, como texto | flojo (escribió `msg * aviso` en JS) | Clase 11 (11.C) |
+| Ruta relativa = desde donde estás parado | **firme** (lo explicó solo con el ENOENT) | Clases 5 y 11 (11.D) |
+| Tarea programada de Windows (`schtasks`) | flojo (comando dado por Claude) | Clase 11 (11.E) |
+| Compu apagada → hace falta un servidor | **firme** | Clase 11 (preg. 2) |
+| Pasar lo de afuera (`hoy`) por parámetro para poder testear | flojo (**no lo retuvo de la Clase 9**) | Clases 5, 9, 11 |
+
+## Más preguntas para repreguntar
+
+- ¿Por qué `armarAviso` recibe `hoy`? (El test: con `new Date()` adentro se rompería solo.)
+- ¿Qué hace `execSync`? ¿Por qué `msg * aviso` suelto en JS no funciona?
+- ¿Por qué la tarea programada hace `cd /d` antes de correr `node`?

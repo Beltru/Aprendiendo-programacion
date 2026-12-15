@@ -3,6 +3,38 @@
 Orden cronológico. La entrada más nueva va **arriba**.
 
 ---
+## 2026-12-14 — Sesión 20: Clase 11 cerrada — el asistente avisa solo
+
+**Qué pasó**
+
+Primero objetó la opción proactiva: *"va a estar gastando recursos de la PC"*. Buena
+objeción; se le mostró la diferencia entre un proceso que queda vivo y una tarea
+programada que corre y termina. Eligió la tarea programada.
+
+Resultado: `armarAviso(tareas, hoy)` en la lógica (con tests), `Asistente/aviso.js` como
+**tercera cáscara**, `execSync("msg * " + aviso)` para la ventana, y una tarea de Windows
+(`AvisoAsistente`, todos los días 09:00) creada con `schtasks`. Probada con
+`schtasks /run`: la ventana apareció sin que él corriera nada. **Primer paso de reactivo
+a proactivo.** 25 tests en verde. Detalle en `Clases/11-aviso-programado/REVISION.md`.
+
+**Lo que funcionó**
+
+- El para qué en el chat, con tabla antes/después, y él repitiéndolo antes del primer
+  paso. Esta vez sí sabía para qué era cada cosa.
+- La trampa de la ruta relativa (`cd Asistente` + `node aviso.js`) la entendió en el
+  momento y la explicó bien.
+- Pasos numerados con líneas concretas para copiar ("líneas 25, 27 y 61 de
+  asistente.js").
+
+**Lo que hay que mirar**
+
+- Sigue pisando código al editar (borró `cantidadVencidas`) y mezclando terminal con JS
+  (`msg * aviso` suelto).
+- La razón de pasar `hoy` por parámetro (testabilidad) **no la retuvo** de la Clase 9.
+- Sigue diciendo "listo" sin correr; ahora pregunta "¿qué tengo que correr?" — darle el
+  comando exacto en cada paso.
+
+---
 ## 2026-12-09 — Sesión 19: Clase 10 (limpieza 2) cerrada en una sesión
 
 **Qué pasó**

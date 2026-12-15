@@ -102,3 +102,13 @@ export function listarPorPrioridad(tareas, prioridad) {
   });
   return listaPrioridad.join("\n");
 }
+
+export function armarAviso (tareas, hoy) {
+  const cantidadVencidas = tareas.filter((t) => t.hecha === false && t.fecha !== undefined && t.fecha < hoy).length
+  const cantidadHoy = tareas.filter((t) => t.hecha === false && t.fecha !== undefined && t.fecha === hoy).length
+ if (cantidadVencidas === 0 && cantidadHoy === 0) { 
+  return "No hay tareas vencidas para hoy"
+ } else {
+  return "Aviso: Tienes " + cantidadVencidas + " tareas vencidas y " + cantidadHoy + " tareas para hoy"
+  }
+}

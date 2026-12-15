@@ -1,6 +1,6 @@
 import test from "node:test"
 import assert from "node:assert/strict"
-import { agregarTarea, listarTareas, eliminarTarea, completarTarea, editarTarea, filtrarNoHecha, listarPendientes , ordenarPorFecha, listarVencidas, listarPorPrioridad } from "../../../Asistente/logica.js"
+import { agregarTarea, listarTareas, eliminarTarea, completarTarea, editarTarea, filtrarNoHecha, listarPendientes , ordenarPorFecha, listarVencidas, listarPorPrioridad, armarAviso } from "../../../Asistente/logica.js"
 
 test ("agregarTarea suma una tarea a la lista", () => {
     const lista = []
@@ -141,4 +141,19 @@ test ("Listar prioridad muestra las tareas por prioridad", () => {
         const tarea2 = agregarTarea (lista, "Tranquila", "2026-12-05", "baja")
         const pendientes = listarPorPrioridad (lista, "alta")
         assert.equal(pendientes, " 1. Urgente (2026-12-05) [ ] Prioridad: alta")
+    })
+
+    test ("armarAviso devuelve el aviso correcto", () => {
+        const lista = []
+        const tarea1 = agregarTarea (lista, "Vencida", "2026-11-20")
+        const tarea2 = agregarTarea (lista, "Futura", "2026-12-20")
+        const aviso = armarAviso (lista, "2026-12-01")
+        assert.equal(aviso, "Aviso: Tienes 1 tareas vencidas y 0 tareas para hoy")
+    })
+
+    test ("armarAviso no devuelve nada si no hay tareas vencidas para hoy", () => {
+        const lista = []
+        const tarea1 = agregarTarea (lista, "Vencida", "Sin fecha")
+        const aviso = armarAviso (lista, "2026-12-01")
+        assert.equal(aviso, "No hay tareas vencidas para hoy")
     })
