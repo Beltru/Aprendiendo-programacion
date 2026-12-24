@@ -404,3 +404,23 @@ que algo lo sabe porque "ya lo vio".
 - ¿Por qué `armarAviso` recibe `hoy`? (El test: con `new Date()` adentro se rompería solo.)
 - ¿Qué hace `execSync`? ¿Por qué `msg * aviso` suelto en JS no funciona?
 - ¿Por qué la tarea programada hace `cd /d` antes de correr `node`?
+
+## Clase 12 — la web al día (sesión 21)
+
+| Concepto | Estado | Visto en |
+|---|---|---|
+| Pasarle a una función lo que pide su firma (`renglon(t, i)`) | flojo (inventó 3 argumentos) | Clase 12 (12.A) |
+| `<input type="date">` da `"AAAA-MM-DD"` o `""` | flojo | Clase 12 (12.B) |
+| `""` vs `undefined` (otra vez): `"" < hoy` es `true` | flojo → mejor (lo arregló en la lógica con motivo) | Clases 7 y 12 |
+| `x \|\| undefined` para normalizar vacíos | flojo | Clase 12 (12.B) |
+| Función que devuelve una condición (`estaVencida`) | **firme** | Clases 4 y 12 |
+| Regla separada de presentación (`estaVencida` vs `listarVencidas`) | flojo (creía que devolvía "una lista .json") | Clase 12 (preg. 3) |
+| `let` porque cambia (`filtro`) | flojo | Clase 12 (12.D) |
+| `return` dentro del `forEach` = saltear esa vuelta | flojo (nuevo) | Clase 12 (12.D) |
+| Filtrar en la web sin perder los números | **firme** (lo verificó) | Clases 9 y 12 |
+
+## Más preguntas para repreguntar
+
+- ¿Qué hace un `return` adentro de un `forEach`?
+- ¿Qué devuelve `listarVencidas` y qué devuelve `estaVencida`? ¿Por qué la web usa la segunda?
+- ¿Por qué `filtro` va con `let`?

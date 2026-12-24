@@ -3,6 +3,29 @@
 Orden cronológico. La entrada más nueva va **arriba**.
 
 ---
+## 2026-12-23 — Sesión 21: Clase 12 (la web al día) cerrada
+
+**Qué pasó**
+
+Preguntó qué clases quedaban; se le dio el mapa (web al día, compartir tareas
+terminal/web, repos, integraciones, servidor, agentes). Eligió **la más corta**: la web.
+En una sesión: `renglon` en la web, calendario para la fecha, `estaVencida` como regla
+única, y botones Todas/Vencidas que conservan los números. 27 tests. Detalle en
+`Clases/12-web-al-dia/REVISION.md`.
+
+**Lo valioso:** la trampa `""` vs `undefined` (Clase 7) volvió con la fecha y **hacía que
+una tarea sin fecha contara como vencida en el aviso de las 9**. El arreglo fue en la
+lógica y él explicó bien por qué.
+
+**Lo que hay que mirar**
+
+- **No contestó dos veces** si el código raro lo había escrito él o el autocompletado.
+  Volver a preguntárselo directo la próxima vez que aparezca algo que no se le enseñó.
+- **No contestó si le apareció el aviso de las 9** (se le preguntó dos veces). Preguntar
+  de nuevo, una vez.
+- Import olvidado por quinta vez.
+
+---
 ## 2026-12-14 — Sesión 20: Clase 11 cerrada — el asistente avisa solo
 
 **Qué pasó**

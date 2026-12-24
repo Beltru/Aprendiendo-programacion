@@ -1,6 +1,6 @@
 import test from "node:test"
 import assert from "node:assert/strict"
-import { agregarTarea, listarTareas, eliminarTarea, completarTarea, editarTarea, filtrarNoHecha, listarPendientes , ordenarPorFecha, listarVencidas, listarPorPrioridad, armarAviso } from "../../../Asistente/logica.js"
+import { agregarTarea, listarTareas, eliminarTarea, completarTarea, editarTarea, filtrarNoHecha, listarPendientes , ordenarPorFecha, listarVencidas, listarPorPrioridad, armarAviso, estaVencida } from "../../../Asistente/logica.js"
 
 test ("agregarTarea suma una tarea a la lista", () => {
     const lista = []
@@ -156,4 +156,18 @@ test ("Listar prioridad muestra las tareas por prioridad", () => {
         const tarea1 = agregarTarea (lista, "Vencida", "Sin fecha")
         const aviso = armarAviso (lista, "2026-12-01")
         assert.equal(aviso, "No hay tareas vencidas para hoy")
+    })
+
+    test ("agregarTarea con fecha vacua la guarda como undefined", () => {
+        const lista = []
+        agregarTarea (lista, "Tarea 1", "")
+        assert.equal(lista[0].fecha, undefined)
+    })
+
+    test ("estaVencida distinga vencida de futura", () => {
+        const lista = []
+        agregarTarea (lista, "Vencida", "2026-11-20")
+        const tarea2 = agregarTarea (lista, "Futura", "2026-12-20")
+        assert.equal(estaVencida(lista[0], "2026-12-01"), true)
+        assert.equal(estaVencida(lista[1], "2026-12-01"), false)
     })

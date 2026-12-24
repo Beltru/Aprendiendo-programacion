@@ -3,6 +3,10 @@ export function renglon (t, i) {
  return  ` ${i + 1}. ${t.texto} (${t.fecha === undefined ? "Sin fecha" : t.fecha}) ${t.hecha ? "[✓]" : "[ ]"}${textoPrioridad}`
 }
 
+export function estaVencida (t, hoy) {
+  return t.hecha === false && t.fecha !== undefined && t.fecha < hoy
+}
+
 export function estaEnRango(numero, cantidad) {
   return numero >= 1 && numero <= cantidad && Number.isInteger(numero);
 }
@@ -11,7 +15,7 @@ export function agregarTarea(tareas, texto, fecha, prioridad) {
   if (texto === "" || texto === undefined) {
     return "No se puede agregar una tarea vacía";
   } else {
-    tareas.push({ texto: texto, hecha: false, fecha: fecha, prioridad: prioridad });
+    tareas.push({ texto: texto, hecha: false, fecha: fecha || undefined, prioridad: prioridad });
     return "Se agrego una nueva tarea";
   }
 }
@@ -82,7 +86,7 @@ tareas.sort((a, b) => {
 export function listarVencidas(tareas, hoy) {
   const listaVencidas = [];
   tareas.forEach((t, i) => {
-    if (t.hecha === false && t.fecha !== undefined && t.fecha < hoy) {
+    if (estaVencida(t, hoy)) {
       listaVencidas.push(
        renglon(t, i)
       );
@@ -104,7 +108,7 @@ export function listarPorPrioridad(tareas, prioridad) {
 }
 
 export function armarAviso (tareas, hoy) {
-  const cantidadVencidas = tareas.filter((t) => t.hecha === false && t.fecha !== undefined && t.fecha < hoy).length
+  const cantidadVencidas = tareas.filter((t) => estaVencida(t, hoy)).length
   const cantidadHoy = tareas.filter((t) => t.hecha === false && t.fecha !== undefined && t.fecha === hoy).length
  if (cantidadVencidas === 0 && cantidadHoy === 0) { 
   return "No hay tareas vencidas para hoy"
