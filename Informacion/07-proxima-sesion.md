@@ -2,11 +2,13 @@
 
 > Se reescribe entero al final de cada sesión. Es la foto de dónde estamos.
 
-**Última actualización:** 2026-12-23 (sesión 21)
+**Última actualización:** 2026-12-30 (sesión 22)
 
 ## Dónde estamos
 
-**Clases 1 a 12 cerradas.** Tres cáscaras sobre una sola lógica, las tres al día:
+**Clases 1 a 13 cerradas.** NUEVO: `Asistente/servidor.js` (Clase 13) responde
+`listarTareas` de `tareas.json` en `http://localhost:3000`, releyendo el archivo en cada
+pedido. Cuatro cáscaras sobre una sola lógica:
 
     Asistente/
       logica.js         ← renglon, estaVencida (reglas únicas), agregar (normaliza fecha ""),
@@ -21,16 +23,28 @@
 
 ## Cómo arrancar la próxima sesión
 
-1. **Preguntar UNA vez si le aparece el aviso de las 9** y si le sirve (no lo contestó en
-   las dos veces anteriores).
-2. Repreguntar algo de `06-conceptos.md` (sugerido: `return` dentro del `forEach`).
-3. **Elegir la Clase 13** del mapa que se le dio en la 21:
-   - **Terminal y web con las mismas tareas** (servidor local con `node:http`, `fetch`).
-     Es lo más natural ahora: la web ya está al día y lo va a notar enseguida.
-   - **Leer tus repos** (`fs.readdirSync` + `git status` con `execSync`).
-   - Integraciones (calendario/mail), servidor en internet, agentes de Claude.
+1. **Sesión 22: dijo que el proyecto lo aburre.** Se pasó a clases cortas. Preguntarle
+   cómo le resultó la 13 en ese formato (sin insistir).
+2. **Clase 14 (2 pasos):** que el servidor responda las tareas como **JSON** (no texto),
+   y que `web.js` las pida con `fetch` a `http://localhost:3000` en vez de leer
+   `localStorage`. Ojo: la web la abre Live Server (otro puerto) → va a aparecer el
+   error de **CORS**; el servidor tiene que mandar el header
+   `Access-Control-Allow-Origin`. Ponerlo en la Referencia antes de que lo choque, o
+   dejarlo chocar y explicarlo (el error es buen aprendizaje, pero cuidar el desgaste).
+   `fetch` es asíncrono: `await` / `.then` es concepto nuevo, darlo en la Referencia con
+   forma genérica.
+3. **Clase 15 (3 pasos):** agregar, completar y eliminar desde la web guardan en el
+   servidor (POST). Ahí terminal y web comparten una sola lista.
+4. Después del mapa: repos, integración, servidor en internet, agentes, cierre.
 
-**Antes del primer paso:** el para qué en el chat, con antes/después, y que lo repita.
+**Antes del primer paso:** el para qué en una o dos líneas (no más: le cansa el overhead).
+
+## CLASES CORTAS (pedido del 2026-12-30) — vigente
+
+Dijo que el proyecto lo aburre, que siente el aprendizaje lento y que a las 8 de la noche
+las clases largas (hasta el paso G) se le hacen eternas. **Cada clase: 2 o 3 pasos como
+máximo, terminable en una sesión.** Los temas grandes se parten en varias clases. Ver la
+enmienda al final de `02-objetivo-y-metodo.md`.
 
 ## EL FORMATO QUE PIDIÓ (sesión 18) — vigente
 

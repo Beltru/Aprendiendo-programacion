@@ -70,3 +70,16 @@ Cada paso tiene un "listo cuando" concreto.
 Si me trabo, la pregunta correcta no es "¿te doy el código?" sino
 **"¿es un problema de sintaxis o no sabés qué querés que pase?"**. Si es sintaxis,
 va a `Referencia/`. Si es lo segundo, ahí sí hay que pensar, y ahí no hay atajo.
+
+---
+
+## Enmienda del 2026-12-30: clases cortas
+
+Después de la Clase 12 dije que el proyecto me estaba aburriendo: siento el aprendizaje
+lento, lo hago tipo 8 de la noche, y las clases con pasos hasta la G se me hacen eternas.
+
+Acordamos:
+
+- **Cada clase tiene 2 o 3 pasos como máximo.** Se tiene que poder terminar en una sesión.
+- **Un tema grande se parte en varias clases cortas**, cada una con su cierre.
+- Sigue el formato de la sesión 18: pasos numerados, una acción concreta por número.

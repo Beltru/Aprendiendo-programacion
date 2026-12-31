@@ -3,6 +3,32 @@
 Orden cronológico. La entrada más nueva va **arriba**.
 
 ---
+## 2026-12-30 — Sesión 22: "esto me está aburriendo" → clases cortas. Clase 13 cerrada
+
+**Qué pasó**
+
+Preguntó qué faltaba para terminar el proyecto (se le dio un mapa de 6 clases hasta el
+Jarvis: compartir tareas, repos, integración, servidor en internet, agentes, cierre).
+Después dijo, textual: *"esto ya me está aburriendo, no lo disfruto, siento que el
+aprendizaje es lento o nulo, siempre lo hago tarde, tipo 8 de la noche, entonces se me
+hace súper largo"*.
+
+Se le mostró, con una tabla honesta, qué aprendió de verdad (parámetros, rutas, diseño) y
+qué sigue igual (imports, "listo" sin correr, hoja en blanco). Se le dieron opciones
+(sesiones cortas, cambiar el método, cambiar el proyecto, pausar). **Eligió: clases más
+cortas, con menos pasos.** Quedó la enmienda en `02-objetivo-y-metodo.md`: 2 o 3 pasos por
+clase, temas grandes partidos en varias clases.
+
+Hizo la **Clase 13** (servidor mínimo, 2 pasos) en el formato nuevo: el servidor responde
+las tareas de `tareas.json` en `localhost:3000`. Detalle en
+`Clases/13-servidor/REVISION.md`.
+
+**Al cerrar dijo: *"se me hizo mucho más liviana y cómoda"*.** El formato corto funciona.
+
+**A vigilar:** si el formato corto le devuelve las ganas. Si a las próximas 2 o 3 clases
+sigue sin disfrutarlo, retomar las otras opciones (cambiar método o pausa).
+
+---
 ## 2026-12-23 — Sesión 21: Clase 12 (la web al día) cerrada
 
 **Qué pasó**

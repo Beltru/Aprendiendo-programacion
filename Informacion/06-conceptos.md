@@ -424,3 +424,14 @@ que algo lo sabe porque "ya lo vio".
 - ¿Qué hace un `return` adentro de un `forEach`?
 - ¿Qué devuelve `listarVencidas` y qué devuelve `estaVencida`? ¿Por qué la web usa la segunda?
 - ¿Por qué `filtro` va con `let`?
+
+## Clase 13 — servidor (sesión 22)
+
+| Concepto | Estado | Visto en |
+|---|---|---|
+| Servidor = programa que queda vivo; `Ctrl + C` lo corta | **firme** | Clase 13 (preg. 1) |
+| Cambiar el código no cambia el servidor que ya corre: reiniciar | flojo (lo vio con `EADDRINUSE`) | Clase 13 |
+| `createServer((pedido, respuesta) => {...})` + `listen(3000)` | flojo | Clase 13 |
+| `setHeader` antes de `end` | flojo | Clase 13 |
+| Lo que está dentro de la función del servidor corre en cada pedido | flojo (se le completó) | Clase 13 (preg. 2) |
+| `localhost` y puerto | flojo | Clase 13 |
